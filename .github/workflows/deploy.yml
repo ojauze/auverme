@@ -26,6 +26,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          # Historique complet : le sitemap date chaque page d'après le
+          # dernier commit qui l'a modifiée. Un clone superficiel ne
+          # contient qu'un commit et donnerait la même date à tout.
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: 22

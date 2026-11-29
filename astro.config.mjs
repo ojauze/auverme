@@ -5,6 +5,7 @@ import tailwindcss from "@tailwindcss/vite";
 import AutoImport from "astro-auto-import";
 import { defineConfig } from "astro/config";
 import config from "./src/config/config.json";
+import { lastmodPour } from "./src/config/lastmod.mjs";
 import {
   BUILD_SITE_URL,
   HAS_ABSOLUTE_URLS,
@@ -127,6 +128,13 @@ export default defineConfig({
         !page.includes('/evenements') &&
         !page.includes('/blog') &&
         !page.includes('/authors'),
+      // lastmod issu du dernier commit touchant le contenu de la page,
+      // et non de la date de build : un sitemap dont tout change à chaque
+      // déploiement n'informe Google de rien.
+      serialize: (item) => {
+        const lastmod = lastmodPour(new URL(item.url).pathname);
+        return lastmod ? { ...item, lastmod } : item;
+      },
     })]),
     AutoImport({
       imports: [
