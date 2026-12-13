@@ -153,7 +153,7 @@ collections:
             widget: object
             fields:
               - { label: "Titre principal (H1)", name: title, widget: string }
-              - { label: "Description", name: description, widget: text, required: false }
+              - { label: "Description", name: description, widget: text, required: false, hint: "Laisser une ligne vide entre deux paragraphes" }
               - label: "Modalités (pill du haut)"
                 name: modalities
                 widget: list

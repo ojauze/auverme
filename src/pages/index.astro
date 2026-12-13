@@ -20,6 +20,12 @@ const { banner, features } = homepage.data;
 // occupe la première ligne, la droite la seconde, qui ne doit jamais se couper.
 const [titreHaut, ...reste] = banner.title.split("—");
 const titreBas = reste.join("—").trim();
+
+// Dans la description, une ligne vide sépare deux paragraphes.
+const paragraphes = (banner.description ?? "")
+  .split(/\n\s*\n/)
+  .map((p) => p.trim())
+  .filter(Boolean);
 ---
 
 <Base
@@ -82,10 +88,10 @@ const titreBas = reste.join("—").trim();
           )}
 
           <!-- Description -->
-          {banner.description && (
-            <p class="mb-8 text-lg text-text-light dark:text-darkmode-text-light max-w-3xl mx-auto leading-relaxed">
-              {banner.description}
-            </p>
+          {paragraphes.length > 0 && (
+            <div class="mb-8 space-y-4 text-lg text-text-light dark:text-darkmode-text-light max-w-3xl mx-auto leading-relaxed">
+              {paragraphes.map((p) => <p>{p}</p>)}
+            </div>
           )}
 
           <!-- CTA -->
