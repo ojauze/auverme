@@ -79,4 +79,4 @@ L'accompagnement porte alors sur l'organisation du travail, la gestion des proje
 
 ## Où et comment
 
-Au cabinet à **Royat (63130)**, **à votre domicile** dans le Puy-de-Dôme, ou **en visioconférence**. Le premier échange téléphonique est gratuit et sans engagement — et s'il apparaît qu'un bilan psychologique est la première étape utile, je vous le dirai.
+**À votre domicile** à Royat, Clermont-Ferrand et dans le Puy-de-Dôme, **dans un tiers-lieu** ou **en visioconférence**. Le premier échange téléphonique est gratuit et sans engagement — et s'il apparaît qu'un bilan psychologique est la première étape utile, je vous le dirai.

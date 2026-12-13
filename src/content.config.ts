@@ -170,6 +170,7 @@ const homepageCollection = defineCollection({
   schema: z.object({
     banner: z.object({
       title: z.string(),
+      tagline: z.string().optional(),
       content: z.string().optional(),
       description: z.string().optional(),
       modalities: z.array(z.string()).default(() => []),
@@ -181,6 +182,15 @@ const homepageCollection = defineCollection({
         link: z.string(),
       }),
     }),
+    themes: z
+      .object({
+        title: z.string(),
+        description: z.string().optional(),
+        items: z.array(
+          z.object({ title: z.string(), text: z.string(), link: z.string() }),
+        ),
+      })
+      .optional(),
     features: z.array(
       z.object({
         title: z.string(),

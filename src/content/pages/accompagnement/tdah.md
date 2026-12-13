@@ -79,4 +79,4 @@ L'accompagnement porte alors sur l'organisation professionnelle, la gestion des 
 
 ## Où et comment
 
-Au cabinet à **Royat (63130)**, **à votre domicile** dans le Puy-de-Dôme, ou **en visioconférence**. Le premier échange téléphonique est gratuit et sans engagement : il sert à vérifier que l'orthopédagogie est bien la bonne réponse, et à vous orienter autrement si ce n'est pas le cas.
+**À votre domicile** à Royat, Clermont-Ferrand et dans le Puy-de-Dôme, **dans un tiers-lieu** ou **en visioconférence**. Le premier échange téléphonique est gratuit et sans engagement : il sert à vérifier que l'orthopédagogie est bien la bonne réponse, et à vous orienter autrement si ce n'est pas le cas.

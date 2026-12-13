@@ -1,7 +1,7 @@
 ---
-title: "Orthopédagogue ou orthophoniste : qui consulter ?"
-meta_title: "Orthopédagogue ou orthophoniste : qui consulter ?"
-description: "Qui fait quoi, qui pose le diagnostic, dans quel ordre consulter. Le parcours expliqué simplement par une orthopédagogue certifiée à Royat (Clermont-Ferrand)."
+title: "Orthopédagogue ou orthophoniste : quelle différence ?"
+meta_title: "Orthopédagogue ou orthophoniste : quelle différence ?"
+description: "L'orthophoniste diagnostique et rééduque le langage, l'orthopédagogue travaille la façon d'apprendre. Qui consulter en France, et dans quel ordre ?"
 draft: false
 service:
   name: "Orientation et accompagnement orthopédagogique"
@@ -30,13 +30,17 @@ related:
     text: "mon parcours et ma démarche"
 ---
 
+**La différence en bref :** l'orthophoniste est un professionnel de santé, qui diagnostique et rééduque les troubles du langage oral et écrit, sur prescription médicale. L'orthopédagogue relève du champ éducatif : il travaille la façon d'apprendre — méthode, mémorisation, organisation, attention — sans poser de diagnostic. Les deux se complètent souvent.
+
+Je suis orthopédagogue à Royat, près de Clermont-Ferrand. Si vous hésitez entre les deux, [contactez-moi](/contact/) : le premier échange est gratuit.
+
 Votre enfant peine à lire, oublie ses consignes, met deux heures sur des devoirs qui devraient en prendre trente. Son enseignant vous a parlé d'un bilan. Vous cherchez vers qui vous tourner — et vous tombez sur une liste de métiers dont les noms se ressemblent tous.
 
 Cette page existe pour vous faire gagner du temps. Elle explique **qui fait quoi en France**, **qui pose les diagnostics**, et **dans quel ordre s'y prendre**. Y compris quand la réponse n'est pas « prenez rendez-vous avec moi ».
 
 Une précision utile avant de commencer : beaucoup de ce que l'on trouve en ligne sur ce sujet vient du Québec, où l'orthopédagogie est installée depuis plus de trente ans. Les explications y sont souvent excellentes, mais le cadre légal n'est pas le nôtre. Ce qui suit décrit le système français.
 
-## Les deux métiers en une phrase
+## Deux métiers, deux rôles
 
 **L'orthophoniste** est un professionnel de santé. Il évalue et rééduque le langage oral et écrit — et c'est lui qui pose le diagnostic de dyslexie, de dysorthographie ou de trouble du langage.
 
@@ -53,7 +57,7 @@ Autrement dit : l'orthophoniste s'occupe de la fonction, l'orthopédagogue de la
 | Accès | Sur prescription médicale | Directement, sans prescription |
 | Remboursement | Assurance maladie | Aucun — crédit d'impôt possible à domicile |
 | Travaille sur | Le langage, la lecture, l'écriture | Les stratégies, la méthode, l'organisation, l'attention |
-| Lieu | Cabinet, parfois à domicile | Cabinet, domicile, visioconférence |
+| Lieu | Cabinet, parfois à domicile | Cabinet, domicile, tiers-lieu ou visioconférence, selon le praticien |
 
 ## Dans quel ordre s'y prendre
 
@@ -110,6 +114,6 @@ Dans les séances, je travaille :
 
 J'accompagne les enfants dès le CP, les adolescents, les étudiants, les adultes en reprise d'études ou en reconversion, et les seniors qui souhaitent entretenir leurs fonctions cognitives.
 
-Les séances se déroulent au cabinet à **Royat (63130)**, **à votre domicile** dans le Puy-de-Dôme, ou **en visioconférence**.
+Les séances se déroulent **à votre domicile** à Royat, Clermont-Ferrand et dans le Puy-de-Dôme, **dans un tiers-lieu** ou **en visioconférence**.
 
 > **Sur le statut du métier, en toute transparence.** L'orthopédagogie n'est pas une profession réglementée en France : le titre n'est pas protégé et n'importe qui peut s'en réclamer. La discipline se structure — un titre « Orthopédagogue » a été enregistré au Répertoire national des certifications professionnelles en 2026 — mais cela ne crée ni diplôme d'État ni monopole d'exercice. Demandez systématiquement à un orthopédagogue quelle est sa formation. C'est une question légitime, et une réponse claire est le premier signe de sérieux.

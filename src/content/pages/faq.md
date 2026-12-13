@@ -39,7 +39,7 @@ La première séance est un temps d'échange et d'observation. Nous parlons ense
 
 Non, les séances d'orthopédagogie ne sont pas remboursées par l'Assurance maladie.
 
-En revanche, les séances réalisées **à votre domicile** relèvent du soutien scolaire à domicile et ouvrent droit à un **crédit d'impôt de 50 %** des sommes versées, dans la limite de 12 000 € de dépenses par an. Les séances au cabinet et en visioconférence n'y ouvrent pas droit.
+En revanche, les séances réalisées **à votre domicile** relèvent du soutien scolaire à domicile et ouvrent droit à un **crédit d'impôt de 50 %** des sommes versées, dans la limite de 12 000 € de dépenses par an. Les séances en tiers-lieu et en visioconférence n'y ouvrent pas droit.
 
 Certaines mutuelles remboursent également tout ou partie des séances — renseignez-vous auprès de votre organisme complémentaire.
 
@@ -47,8 +47,8 @@ Certaines mutuelles remboursent également tout ou partie des séances — rense
 
 Les séances peuvent se tenir :
 
-- **En présentiel à Royat (63130)**, dans un cadre adapté et bienveillant
-- **À domicile**, selon votre localisation dans le Puy-de-Dôme
+- **À votre domicile**, à Royat, Clermont-Ferrand et dans le Puy-de-Dôme
+- **Dans un tiers-lieu**, choisi ensemble selon vos besoins
 - **En visioconférence**, pour les personnes éloignées ou préférant ce format
 
 La modalité est choisie ensemble en fonction de vos besoins et contraintes.
