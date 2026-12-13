@@ -4,9 +4,9 @@ banner:
   description: |-
     Il n’existe pas une seule façon d’apprendre. Il existe la vôtre.
 
-    Comprendre son fonctionnement, découvrir ses ressources et développer ses propres stratégies.
+    Comprendre votre fonctionnement, découvrir vos ressources et développer vos stratégies.
 
-    Avec Auver’Me Orthopédagogie, j’accompagne les enfants, les adolescents, les adultes et les seniors pour les aider à progresser dans leurs apprentissages, avec confiance et autonomie.
+    Avec Auver’Me Orthopédagogie, je vous accompagne à tous les âges de la vie pour vous aider à progresser dans vos apprentissages, avec confiance et autonomie.
   modalities:
     - "🏠 En présentiel"
     - "💻 À distance"

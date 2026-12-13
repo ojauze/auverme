@@ -77,10 +77,14 @@ const paragraphes = (banner.description ?? "")
           </h1>
 
           <!-- Chips thématiques -->
+          {/*
+            Chips en inline-block plutôt qu'en flex : text-balance répartit
+            alors les lignes, sans laisser une chip seule sur la dernière.
+          */}
           {banner.chips.length > 0 && (
-            <div class="flex flex-wrap justify-center gap-3 mb-8">
+            <div class="-mx-1.5 -mt-1.5 mb-6.5 text-balance">
               {banner.chips.map((tag) => (
-                <span class="rounded-full border border-border dark:border-darkmode-border bg-body dark:bg-darkmode-body px-4 py-2 text-sm text-text dark:text-darkmode-text shadow-sm">
+                <span class="m-1.5 inline-block rounded-full border border-border dark:border-darkmode-border bg-body dark:bg-darkmode-body px-4 py-2 text-sm text-text dark:text-darkmode-text shadow-sm">
                   {tag}
                 </span>
               ))}
@@ -89,7 +93,7 @@ const paragraphes = (banner.description ?? "")
 
           <!-- Description -->
           {paragraphes.length > 0 && (
-            <div class="mb-8 space-y-4 text-lg text-text-light dark:text-darkmode-text-light max-w-3xl mx-auto leading-relaxed">
+            <div class="mb-8 space-y-4 text-lg text-text-light dark:text-darkmode-text-light max-w-4xl mx-auto leading-relaxed text-balance">
               {paragraphes.map((p) => <p>{p}</p>)}
             </div>
           )}
