@@ -118,7 +118,7 @@ const aboutCollection = defineCollection({
       )
       .optional(),
     engagements: z.array(z.string()).optional(),
-    // Frise « Mon parcours », affichée après la première section.
+    // Frise « Mon parcours », affichée à gauche des blocs qui suivent l’introduction.
     parcours: z
       .object({
         title: z.string(),

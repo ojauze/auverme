@@ -10,6 +10,7 @@ const about = await getListPage("about", "-index");
 const call_to_action = await getListPage("ctaSection", "call-to-action");
 
 const { title, meta_title, description, sections = [], parcours } = about.data;
+const [intro, ...blocs] = sections;
 ---
 
 <Base {title} {meta_title} {description}>
@@ -31,44 +32,61 @@ const { title, meta_title, description, sections = [], parcours } = about.data;
     </div>
   </section>
 
-  <!-- Sections alternées -->
-  {sections.map((s, i) => {
-    const imageLeft = i % 2 === 0;
-    return (
-      <>
-      <section class={`section-sm ${i % 2 !== 0 ? "bg-gradient" : ""}`}>
-        <div class="container">
-          <div class="row items-center gy-8">
+  <!-- Introduction, sur toute la largeur -->
+  {intro && (
+    <section class="section-sm">
+      <div class="container">
+        <div class="row items-center gy-8">
+          <div class="md:col-4">
+            <ImageMod
+              src={intro.image}
+              alt={intro.title}
+              width={480}
+              height={560}
+              format="webp"
+              class="w-full rounded-2xl object-cover shadow-sm"
+            />
+          </div>
+          <div class="md:col-8">
+            <h2 class="mb-5">{intro.title}</h2>
+            <div class="prose prose-p:text-text dark:prose-p:text-darkmode-text prose-p:leading-relaxed max-w-none"
+              set:html={markdownify(intro.text, true)}
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+  )}
 
-            {/* Image */}
-            <div class={`md:col-4 ${!imageLeft ? "md:order-2" : ""}`}>
+  <!-- Frise à gauche, blocs image/texte à droite ; empilés sous 1024px -->
+  <section class="section-sm">
+    <div class="container">
+      <div class:list={["grid gap-14", parcours && "lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] xl:gap-16"]}>
+        {parcours && <Parcours parcours={parcours} />}
+
+        <div class="flex flex-col justify-between gap-14">
+          {blocs.map((s, i) => (
+            <div class="grid items-center gap-6 sm:grid-cols-5 xl:gap-8">
               <ImageMod
                 src={s.image}
                 alt={s.title}
                 width={480}
                 height={560}
                 format="webp"
-                class="w-full rounded-2xl object-cover shadow-sm"
+                class={`w-full rounded-2xl object-cover shadow-sm sm:col-span-2 sm:h-full ${i % 2 !== 0 ? "sm:order-2" : ""}`}
               />
+              <div class="sm:col-span-3">
+                <h2 class="h3 mb-4">{s.title}</h2>
+                <div class="prose prose-p:text-text dark:prose-p:text-darkmode-text prose-p:leading-relaxed max-w-none"
+                  set:html={markdownify(s.text, true)}
+                />
+              </div>
             </div>
-
-            {/* Texte */}
-            <div class={`md:col-8 ${!imageLeft ? "md:order-1" : ""}`}>
-              <h2 class="mb-5">{s.title}</h2>
-              <div class="prose prose-p:text-text dark:prose-p:text-darkmode-text prose-p:leading-relaxed max-w-none"
-                set:html={markdownify(s.text, true)}
-              />
-            </div>
-
-          </div>
+          ))}
         </div>
-      </section>
-
-      {/* La frise prolonge l'introduction, qui se clôt sur l'orthopédagogie */}
-      {i === 0 && parcours && <Parcours parcours={parcours} />}
-      </>
-    );
-  })}
+      </div>
+    </div>
+  </section>
 
   <CallToAction call_to_action={call_to_action} />
 

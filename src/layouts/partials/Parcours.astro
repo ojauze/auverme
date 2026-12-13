@@ -2,8 +2,9 @@
 import type { CollectionEntry } from "astro:content";
 
 /**
- * Frise « Mon parcours » : une courbe centrale, des cartes alternées de part et
- * d'autre. Sous 1024px, la courbe laisse place à une ligne verticale.
+ * Frise « Mon parcours », conçue pour tenir dans une colonne : une courbe à
+ * gauche, les cartes à droite. Chaque étape trace le tronçon de courbe qui la
+ * relie à la suivante, étiré à la hauteur de sa carte.
  * Les textes viennent de src/content/about/-index.md ; la dernière étape
  * (aujourd'hui) est mise en avant.
  */
@@ -33,83 +34,70 @@ const ICONS: Record<string, string> = {
 // Une année s'affiche plus grand qu'une période en toutes lettres.
 const estAnnee = (label: string) => /^\d{4}$/.test(label);
 
-// Géométrie de la courbe : elle passe par le centre de chaque pastille.
-const PAS = 180;
-const x = (i: number) => (i % 2 === 0 ? 405 : 495);
-const y = (i: number) => 80 + PAS * i;
 const dernier = steps.length - 1;
-const hauteur = y(dernier) + 240;
-
-let courbe = `M450 0C450 40 ${x(0)} 40 ${x(0)} ${y(0)}`;
-for (let i = 1; i <= dernier; i++) {
-  const milieu = y(i) - PAS / 2;
-  courbe += `C${x(i - 1)} ${milieu} ${x(i)} ${milieu} ${x(i)} ${y(i)}`;
-}
-courbe += `C${x(dernier)} ${y(dernier) + 80} 450 ${y(dernier) + 100} 450 ${hauteur}`;
 ---
 
-<section class="section-sm" id="parcours">
-  <div class="container">
-    <header class="entete">
-      <h2>{title}</h2>
-      {subtitle && <p>{subtitle}</p>}
-    </header>
+<div class="parcours" id="parcours">
+  <header class="entete">
+    <h2>{title}</h2>
+    {subtitle && <p>{subtitle}</p>}
+  </header>
 
-    <div class="frise" style={`--hauteur:${hauteur}px`}>
-      <svg
-        class="courbe"
-        width="900"
-        height={hauteur}
-        viewBox={`0 0 900 ${hauteur}`}
-        fill="none"
-        aria-hidden="true"
-      >
-        <path d={courbe} stroke-width="10" stroke-linecap="round"></path>
-      </svg>
+  <ol>
+    {
+      steps.map((step, i) => (
+        <li
+          class:list={[
+            i % 2 === 0 ? "gauche" : "droite",
+            i === dernier && "actuel",
+          ]}
+        >
+          <svg
+            class="courbe"
+            viewBox="0 0 100 100"
+            preserveAspectRatio="none"
+            fill="none"
+            aria-hidden="true"
+          >
+            <path
+              d={i % 2 === 0 ? "M0 0C0 50 100 50 100 100" : "M100 0C100 50 0 50 0 100"}
+              vector-effect="non-scaling-stroke"
+            />
+          </svg>
+          <div class="pastille">
+            <svg
+              width="28"
+              height="28"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+              set:html={ICONS[step.icon]}
+            />
+          </div>
+          <div class="carte">
+            <p class:list={["repere", estAnnee(step.label) && "annee"]}>
+              {step.label}
+            </p>
+            <h3>{step.title}</h3>
+            <p class="texte">{step.text}</p>
+          </div>
+        </li>
+      ))
+    }
+  </ol>
 
-      <ol>
-        {
-          steps.map((step, i) => (
-            <li
-              class:list={[
-                i % 2 === 0 ? "gauche" : "droite",
-                i === dernier && "actuel",
-              ]}
-              style={`--y:${y(i)}px`}
-            >
-              <div class="pastille">
-                <svg
-                  width="28"
-                  height="28"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.8"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  aria-hidden="true"
-                  set:html={ICONS[step.icon]}
-                />
-              </div>
-              <div class="carte">
-                <p class:list={["repere", estAnnee(step.label) && "annee"]}>
-                  {step.label}
-                </p>
-                <h3>{step.title}</h3>
-                <p class="texte">{step.text}</p>
-              </div>
-            </li>
-          ))
-        }
-      </ol>
-    </div>
-
-    {quote && <blockquote>« {quote} »</blockquote>}
-  </div>
-</section>
+  {quote && <blockquote>« {quote} »</blockquote>}
+</div>
 
 <style>
-  section {
+  .parcours {
+    --pastille: 48px;
+    --amplitude: 14px;
+    --ecart: 24px;
     --encre: #141414;
     --fond: #ffffff;
     --carte: #ffffff;
@@ -124,7 +112,7 @@ courbe += `C${x(dernier)} ${y(dernier) + 80} 450 ${y(dernier) + 100} 450 ${haute
     /* Dégage le titre du menu fixe quand on arrive par #parcours. */
     scroll-margin-top: 60px;
   }
-  :global(.dark) section {
+  :global(.dark) .parcours {
     --encre: #ffffff;
     --fond: #1c1c1c;
     --carte: #222222;
@@ -138,59 +126,49 @@ courbe += `C${x(dernier)} ${y(dernier) + 80} 450 ${y(dernier) + 100} 450 ${haute
   }
 
   .entete {
-    margin-bottom: 40px;
-    text-align: center;
+    margin-bottom: 32px;
   }
   .entete h2 {
-    font-size: clamp(36px, 8vw, 58px);
+    font-size: clamp(36px, 8vw, 44px);
     font-weight: 600;
     line-height: 1.17;
     letter-spacing: -1px;
     color: var(--titre);
   }
   .entete p {
-    max-width: 620px;
-    margin: 12px auto 0;
-    font-size: clamp(17px, 2.5vw, 20px);
+    margin-top: 12px;
+    font-size: 18px;
     line-height: 1.45;
     color: var(--sous-titre);
-    text-wrap: balance;
   }
 
-  .frise {
-    position: relative;
-    max-width: 560px;
-    margin: 0 auto;
-  }
-  .courbe {
-    display: none;
-  }
-  .courbe path {
-    stroke: var(--ligne);
-  }
-
-  /* Petits écrans : ligne verticale, cartes à droite. */
   ol {
-    position: relative;
     display: grid;
-    gap: 24px;
+    gap: var(--ecart);
     margin: 0;
     padding: 0;
     list-style: none;
   }
-  ol::before {
-    content: "";
-    position: absolute;
-    top: 24px;
-    bottom: 0;
-    left: 20px;
-    width: 8px;
-    border-radius: 4px;
-    background: var(--ligne);
-  }
   li {
     position: relative;
-    padding-left: 62px;
+    padding-left: calc(var(--pastille) + var(--amplitude) + 14px);
+  }
+  /* Du centre de cette pastille au centre de la suivante. */
+  .courbe {
+    position: absolute;
+    top: calc(16px + var(--pastille) / 2);
+    left: calc(var(--pastille) / 2);
+    width: var(--amplitude);
+    height: calc(100% + var(--ecart));
+    overflow: visible;
+  }
+  .courbe path {
+    stroke: var(--ligne);
+    stroke-width: 8px;
+    stroke-linecap: round;
+  }
+  .actuel .courbe {
+    display: none;
   }
   .pastille {
     position: absolute;
@@ -199,12 +177,15 @@ courbe += `C${x(dernier)} ${y(dernier) + 80} 450 ${y(dernier) + 100} 450 ${haute
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 48px;
-    height: 48px;
+    width: var(--pastille);
+    height: var(--pastille);
     border: 4px solid var(--fond);
     border-radius: 50%;
     background: var(--encre);
     color: var(--fond);
+  }
+  .droite .pastille {
+    left: var(--amplitude);
   }
   .pastille svg {
     width: 47%;
@@ -264,13 +245,12 @@ courbe += `C${x(dernier)} ${y(dernier) + 80} 450 ${y(dernier) + 100} 450 ${haute
   }
 
   blockquote {
-    max-width: 772px;
-    margin: 40px auto 0;
-    padding: 32px 30px;
-    border-radius: 40px;
+    margin-top: 32px;
+    padding: 28px 26px;
+    border-radius: 36px;
     background: var(--citation);
     font-family: var(--font-secondary);
-    font-size: clamp(18px, 2.5vw, 22px);
+    font-size: 19px;
     font-weight: 600;
     line-height: 1.55;
     text-align: center;
@@ -278,51 +258,10 @@ courbe += `C${x(dernier)} ${y(dernier) + 80} 450 ${y(dernier) + 100} 450 ${haute
     color: var(--titre);
   }
 
-  /* Grands écrans : la courbe, cotes de la maquette (900px de large). */
-  @media (min-width: 1024px) {
-    .frise {
-      width: 900px;
-      max-width: none;
-      height: var(--hauteur);
-    }
-    .courbe {
-      display: block;
-      position: absolute;
-      inset: 0;
-      max-width: none;
-    }
-    ol {
-      display: block;
-    }
-    ol::before {
-      display: none;
-    }
-    li {
-      position: static;
-      padding: 0;
-    }
-    .pastille {
-      top: calc(var(--y) - 30px);
-      width: 60px;
-      height: 60px;
-    }
-    .gauche .pastille {
-      left: 375px;
-    }
-    .droite .pastille {
-      left: 465px;
-    }
-    .carte {
-      position: absolute;
-      top: calc(var(--y) - 80px);
-      width: 330px;
-    }
-    .gauche .carte {
-      left: 36px;
-      border-radius: 36px 8px 36px 36px;
-    }
-    .droite .carte {
-      left: 534px;
+  @media (min-width: 1280px) {
+    .parcours {
+      --pastille: 60px;
+      --amplitude: 44px;
     }
   }
 </style>
