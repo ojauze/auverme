@@ -1,7 +1,7 @@
 ---
 title: A propos
-meta_title: "Anne Hanane Jauze, orthopédagogue à Royat"
-description: "Anne Jauze, orthopédagogue à Royat (Clermont-Ferrand). Parcours, valeurs et approche — troubles dys, TDAH, enfants et adultes."
+meta_title: "Anne Hanane Jauze, orthopédagogue certifiée à Royat"
+description: "Anne Jauze, orthopédagogue certifiée à Royat (Clermont-Ferrand). Parcours, valeurs et approche — troubles dys, TDAH, enfants et adultes."
 draft: false
 parcours:
   title: "Mon parcours"
@@ -40,7 +40,7 @@ sections:
   - title: "Apprendre autrement, accompagner autrement"
     image: /images/accompagnement.jpg
     text: |-
-      Je suis Anne Jauze, enseignante en mathématiques, ingénieure de formation et orthopédagogue.
+      Je suis Anne Jauze, enseignante en mathématiques, ingénieure de formation et orthopédagogue certifiée.
       
       Depuis toujours, je suis passionnée par la compréhension des mécanismes d'apprentissage et par les moyens d'aider chacun à développer son potentiel. Au fil de mon parcours, j'ai constaté qu'au-delà des connaissances à acquérir, de nombreuses personnes rencontrent des difficultés liées à leur façon d'apprendre, de s'organiser, de mémoriser ou encore de gérer leur attention.
 

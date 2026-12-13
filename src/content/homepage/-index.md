@@ -1,6 +1,6 @@
 ---
 banner:
-  title: "Orthopédagogue — Comprendre, accompagner, progresser"
+  title: "Orthopédagogue certifiée — Comprendre, accompagner, progresser"
   description: |-
     Il n’existe pas une seule façon d’apprendre. Il existe la vôtre.
 
