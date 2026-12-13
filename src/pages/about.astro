@@ -1,6 +1,7 @@
 ---
 import Base from "@/layouts/Base.astro";
 import ImageMod from "@/components/ImageMod.astro";
+import Parcours from "@/partials/Parcours.astro";
 import CallToAction from "@/partials/CallToAction.astro";
 import { markdownify } from "@/lib/utils/textConverter";
 import { getListPage } from "@/lib/contentParser.astro";
@@ -8,7 +9,7 @@ import { getListPage } from "@/lib/contentParser.astro";
 const about = await getListPage("about", "-index");
 const call_to_action = await getListPage("ctaSection", "call-to-action");
 
-const { title, meta_title, description, sections = [] } = about.data;
+const { title, meta_title, description, sections = [], parcours } = about.data;
 ---
 
 <Base {title} {meta_title} {description}>
@@ -34,6 +35,7 @@ const { title, meta_title, description, sections = [] } = about.data;
   {sections.map((s, i) => {
     const imageLeft = i % 2 === 0;
     return (
+      <>
       <section class={`section-sm ${i % 2 !== 0 ? "bg-gradient" : ""}`}>
         <div class="container">
           <div class="row items-center gy-8">
@@ -61,6 +63,10 @@ const { title, meta_title, description, sections = [] } = about.data;
           </div>
         </div>
       </section>
+
+      {/* La frise prolonge l'introduction, qui se clôt sur l'orthopédagogie */}
+      {i === 0 && parcours && <Parcours parcours={parcours} />}
+      </>
     );
   })}
 

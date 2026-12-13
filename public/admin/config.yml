@@ -202,6 +202,23 @@ collections:
           - { label: "Meta title (SEO)", name: meta_title, widget: string, required: false }
           - { label: "Description (SEO)", name: description, widget: text, required: false }
           - { label: "Brouillon", name: draft, widget: boolean, default: false }
+          - label: "Frise « Mon parcours »"
+            name: parcours
+            widget: object
+            required: false
+            fields:
+              - { label: "Titre", name: title, widget: string }
+              - { label: "Sous-titre", name: subtitle, widget: text, required: false }
+              - label: "Étapes"
+                name: steps
+                widget: list
+                summary: "{{fields.label}} — {{fields.title}}"
+                fields:
+                  - { label: "Repère (année ou période)", name: label, widget: string }
+                  - { label: "Icône", name: icon, widget: select, options: [diplome, livre, neurones, loupe, question, boussole, etoile] }
+                  - { label: "Titre", name: title, widget: string }
+                  - { label: "Texte", name: text, widget: text }
+              - { label: "Citation finale (sans guillemets)", name: quote, widget: text, required: false }
           - label: "Sections"
             name: sections
             widget: list
