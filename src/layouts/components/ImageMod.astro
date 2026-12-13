@@ -6,8 +6,9 @@ import { Image } from "astro:assets";
 interface Props {
   src: string;
   alt: string;
-  width: number;
-  height: number;
+  // Une seule des deux suffit : Astro déduit l'autre du ratio d'origine.
+  width?: number;
+  height?: number;
   loading?: "eager" | "lazy" | null | undefined;
   fetchpriority?: "high" | "low" | "auto";
   decoding?: "async" | "auto" | "sync" | null | undefined;

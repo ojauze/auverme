@@ -1,4 +1,5 @@
 ---
+import ImageMod from "@/components/ImageMod.astro";
 import { getCollection } from "astro:content";
 import { format } from "date-fns";
 import { fr } from "date-fns/locale";
@@ -72,9 +73,13 @@ const INSTAGRAM_COLOR = "bg-pink-100 text-pink-700 dark:bg-pink-900/30 dark:text
               {/* Image en en-tête (événement ou Instagram) */}
               {item.image && (
                 <div class={`overflow-hidden bg-light dark:bg-darkmode-light ${item.type === "instagram" ? "aspect-square" : "aspect-video"}`}>
-                  <img
+                  <ImageMod
                     src={item.image}
                     alt={item.title}
+                    width={item.type === "instagram" ? 600 : 800}
+                    height={item.type === "instagram" ? 600 : 450}
+                    fit="cover"
+                    format="webp"
                     class="w-full h-full object-cover"
                     loading="lazy"
                   />
