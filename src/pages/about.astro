@@ -1,6 +1,7 @@
 ---
 import Base from "@/layouts/Base.astro";
 import ImageMod from "@/components/ImageMod.astro";
+import Parcours from "@/partials/Parcours.astro";
 import CallToAction from "@/partials/CallToAction.astro";
 import { markdownify } from "@/lib/utils/textConverter";
 import { getListPage } from "@/lib/contentParser.astro";
@@ -8,7 +9,8 @@ import { getListPage } from "@/lib/contentParser.astro";
 const about = await getListPage("about", "-index");
 const call_to_action = await getListPage("ctaSection", "call-to-action");
 
-const { title, meta_title, description, sections = [] } = about.data;
+const { title, meta_title, description, sections = [], parcours } = about.data;
+const [intro, ...blocs] = sections;
 ---
 
 <Base {title} {meta_title} {description}>
@@ -18,51 +20,77 @@ const { title, meta_title, description, sections = [] } = about.data;
     <div class="container">
       <div class="row justify-center text-center">
         <div class="lg:col-8 md:col-10">
-          <h1 class="mb-2">Anne Hanane JAUZE — Orthopédagogue certifiée</h1>
+          <h1 class="mb-2">
+            <span class="block">Anne Hanane JAUZE</span>
+            <span class="block">Orthopédagogue certifiée</span>
+          </h1>
           <p class="mb-4 text-lg text-text-light dark:text-darkmode-text-light">
             Clermont Métropole (Royat)
           </p>
-          <p class="text-text-light dark:text-darkmode-text-light text-lg max-w-2xl mx-auto">
-            Enseignante, ingénieure de formation et orthopédagogue — une approche au croisement des neurosciences, de l'éducation et de l'humain.
+          <p class="text-text-light dark:text-darkmode-text-light text-lg max-w-3xl mx-auto">
+            <span class="block text-balance">Enseignante, ingénieure de formation et orthopédagogue certifiée</span>
+            <span class="block text-balance max-md:mt-2">Une approche au croisement des neurosciences, de l'éducation et de l'humain</span>
           </p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Sections alternées -->
-  {sections.map((s, i) => {
-    const imageLeft = i % 2 === 0;
-    return (
-      <section class={`section-sm ${i % 2 !== 0 ? "bg-gradient" : ""}`}>
-        <div class="container">
-          <div class="row items-center gy-8">
+  <!-- Introduction, sur toute la largeur -->
+  {intro && (
+    <section class="section-sm">
+      <div class="container">
+        <div class="row items-center gy-8">
+          <div class="md:col-4">
+            <ImageMod
+              src={intro.image}
+              alt={intro.title}
+              width={480}
+              height={560}
+              format="webp"
+              class="w-full rounded-2xl object-cover shadow-sm"
+            />
+          </div>
+          <div class="md:col-8">
+            <h2 class="mb-5">{intro.title}</h2>
+            <div class="prose prose-p:text-text dark:prose-p:text-darkmode-text prose-p:leading-relaxed max-w-none"
+              set:html={markdownify(intro.text, true)}
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+  )}
 
-            {/* Image */}
-            <div class={`md:col-4 ${!imageLeft ? "md:order-2" : ""}`}>
+  <!-- Frise à gauche, blocs image/texte à droite ; empilés sous 1024px -->
+  <section class="section-sm">
+    <div class="container">
+      <div class:list={["grid gap-14", parcours && "lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] xl:gap-16"]}>
+        {parcours && <Parcours parcours={parcours} />}
+
+        <div class="flex flex-col justify-between gap-14">
+          {blocs.map((s, i) => (
+            <div class="grid items-center gap-6 sm:grid-cols-5 xl:gap-8">
               <ImageMod
                 src={s.image}
                 alt={s.title}
                 width={480}
                 height={560}
                 format="webp"
-                class="w-full rounded-2xl object-cover shadow-sm"
+                class={`w-full rounded-2xl object-cover shadow-sm sm:col-span-2 sm:h-full ${i % 2 !== 0 ? "sm:order-2" : ""}`}
               />
+              <div class="sm:col-span-3">
+                <h2 class="h3 mb-4">{s.title}</h2>
+                <div class="prose prose-p:text-text dark:prose-p:text-darkmode-text prose-p:leading-relaxed max-w-none"
+                  set:html={markdownify(s.text, true)}
+                />
+              </div>
             </div>
-
-            {/* Texte */}
-            <div class={`md:col-8 ${!imageLeft ? "md:order-1" : ""}`}>
-              <h2 class="mb-5">{s.title}</h2>
-              <div class="prose prose-p:text-text dark:prose-p:text-darkmode-text prose-p:leading-relaxed max-w-none"
-                set:html={markdownify(s.text, true)}
-              />
-            </div>
-
-          </div>
+          ))}
         </div>
-      </section>
-    );
-  })}
+      </div>
+    </div>
+  </section>
 
   <CallToAction call_to_action={call_to_action} />
 

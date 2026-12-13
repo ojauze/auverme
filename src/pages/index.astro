@@ -20,11 +20,17 @@ const { banner, features } = homepage.data;
 // occupe la première ligne, la droite la seconde, qui ne doit jamais se couper.
 const [titreHaut, ...reste] = banner.title.split("—");
 const titreBas = reste.join("—").trim();
+
+// Dans la description, une ligne vide sépare deux paragraphes.
+const paragraphes = (banner.description ?? "")
+  .split(/\n\s*\n/)
+  .map((p) => p.trim())
+  .filter(Boolean);
 ---
 
 <Base
-  meta_title="Orthopédagogue à Royat — Anne Jauze"
-  description="Orthopédagogue à Royat et en visioconférence. Accompagnement des troubles dys, haut potentiel, difficultés d'apprentissage — enfants, adolescents, adultes."
+  meta_title="Orthopédagogue certifiée à Royat — Anne Jauze"
+  description="Orthopédagogue certifiée à Royat et en visio. Accompagnement des troubles dys, haut potentiel, difficultés d'apprentissage — enfants, adolescents, adultes."
 >
   <!-- Banner -->
   <section class="section pt-14">
@@ -39,7 +45,7 @@ const titreBas = reste.join("—").trim();
 
           <!-- Nom de la praticienne — volontairement discret, sous le logo -->
           <p class="mb-7 text-sm font-light tracking-wide text-text-light dark:text-darkmode-text-light">
-            Anne Hanane JAUZE — Orthopédagogue
+            Anne Hanane JAUZE — Orthopédagogue certifiée
           </p>
 
           <!-- Badge modalités — pill clair -->
@@ -71,10 +77,14 @@ const titreBas = reste.join("—").trim();
           </h1>
 
           <!-- Chips thématiques -->
+          {/*
+            Chips en inline-block plutôt qu'en flex : text-balance répartit
+            alors les lignes, sans laisser une chip seule sur la dernière.
+          */}
           {banner.chips.length > 0 && (
-            <div class="flex flex-wrap justify-center gap-3 mb-8">
+            <div class="-mx-1.5 -mt-1.5 mb-6.5 text-balance">
               {banner.chips.map((tag) => (
-                <span class="rounded-full border border-border dark:border-darkmode-border bg-body dark:bg-darkmode-body px-4 py-2 text-sm text-text dark:text-darkmode-text shadow-sm">
+                <span class="m-1.5 inline-block rounded-full border border-border dark:border-darkmode-border bg-body dark:bg-darkmode-body px-4 py-2 text-sm text-text dark:text-darkmode-text shadow-sm">
                   {tag}
                 </span>
               ))}
@@ -82,10 +92,10 @@ const titreBas = reste.join("—").trim();
           )}
 
           <!-- Description -->
-          {banner.description && (
-            <p class="mb-8 text-lg text-text-light dark:text-darkmode-text-light max-w-3xl mx-auto leading-relaxed">
-              {banner.description}
-            </p>
+          {paragraphes.length > 0 && (
+            <div class="mb-8 space-y-4 text-lg text-text-light dark:text-darkmode-text-light max-w-4xl mx-auto leading-relaxed text-balance">
+              {paragraphes.map((p) => <p>{p}</p>)}
+            </div>
           )}
 
           <!-- CTA -->

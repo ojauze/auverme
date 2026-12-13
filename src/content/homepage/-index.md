@@ -1,7 +1,12 @@
 ---
 banner:
-  title: "Orthopédagogue — Comprendre, accompagner, progresser"
-  description: "L’orthopédagogie aide chacun à mieux comprendre son fonctionnement, à développer des stratégies adaptées et à gagner en autonomie, à tout âge de la vie."
+  title: "Orthopédagogue certifiée — Comprendre, accompagner, progresser"
+  description: |-
+    Il n’existe pas une seule façon d’apprendre. Il existe la vôtre.
+
+    Comprendre votre fonctionnement, découvrir vos ressources et développer vos stratégies.
+
+    Avec Auver’Me Orthopédagogie, je vous accompagne à tous les âges de la vie pour vous aider à progresser dans vos apprentissages, avec confiance et autonomie.
   modalities:
     - "🏠 En présentiel"
     - "💻 À distance"

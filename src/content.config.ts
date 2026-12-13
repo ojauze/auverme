@@ -118,6 +118,32 @@ const aboutCollection = defineCollection({
       )
       .optional(),
     engagements: z.array(z.string()).optional(),
+    // Frise « Mon parcours », affichée à gauche des blocs qui suivent l’introduction.
+    parcours: z
+      .object({
+        title: z.string(),
+        subtitle: z.string().optional(),
+        steps: z
+          .array(
+            z.object({
+              label: z.string(),
+              icon: z.enum([
+                "diplome",
+                "livre",
+                "neurones",
+                "loupe",
+                "question",
+                "boussole",
+                "etoile",
+              ]),
+              title: z.string(),
+              text: z.string(),
+            }),
+          )
+          .min(1),
+        quote: z.string().optional(),
+      })
+      .optional(),
     sections: z
       .array(
         z.object({

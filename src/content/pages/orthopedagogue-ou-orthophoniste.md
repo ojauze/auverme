@@ -1,7 +1,7 @@
 ---
 title: "Orthopédagogue ou orthophoniste : qui consulter ?"
 meta_title: "Orthopédagogue ou orthophoniste : qui consulter ?"
-description: "Qui fait quoi, qui pose le diagnostic, dans quel ordre consulter. Le parcours expliqué simplement par une orthopédagogue à Royat (Clermont-Ferrand)."
+description: "Qui fait quoi, qui pose le diagnostic, dans quel ordre consulter. Le parcours expliqué simplement par une orthopédagogue certifiée à Royat (Clermont-Ferrand)."
 draft: false
 service:
   name: "Orientation et accompagnement orthopédagogique"
@@ -25,7 +25,7 @@ related:
   - label: "L'accompagnement orthopédagogique"
     url: "/accompagnement/"
     text: "ce que je travaille concrètement, et avec qui"
-  - label: "Anne Jauze, orthopédagogue à Royat"
+  - label: "Anne Jauze, orthopédagogue certifiée à Royat"
     url: "/about/"
     text: "mon parcours et ma démarche"
 ---
@@ -99,7 +99,7 @@ Si vous hésitez, appelez-moi : un premier échange téléphonique est gratuit e
 
 ## Ce que je fais, concrètement
 
-Je suis Anne Jauze, orthopédagogue à Royat, près de Clermont-Ferrand. Ingénieure de formation et enseignante en mathématiques, j'ai accompagné des centaines d'élèves avant de me former à l'orthopédagogie au Centre de formation en Orthopédagogie de Bordeaux, un organisme certifié Qualiopi.
+Je suis Anne Jauze, orthopédagogue certifiée à Royat, près de Clermont-Ferrand. Ingénieure de formation et enseignante en mathématiques, j'ai accompagné des centaines d'élèves avant de me former à l'orthopédagogie au Centre de formation en Orthopédagogie de Bordeaux, un organisme certifié Qualiopi.
 
 Dans les séances, je travaille :
 
