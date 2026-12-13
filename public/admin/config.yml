@@ -153,6 +153,7 @@ collections:
             widget: object
             fields:
               - { label: "Titre principal (H1)", name: title, widget: string }
+              - { label: "Accroche sous le titre", name: tagline, widget: string, required: false }
               - { label: "Description", name: description, widget: text, required: false, hint: "Laisser une ligne vide entre deux paragraphes" }
               - label: "Modalités (pill du haut)"
                 name: modalities
@@ -170,6 +171,21 @@ collections:
                 fields:
                   - { label: "Actif", name: enable, widget: boolean }
                   - { label: "Texte", name: label, widget: string }
+                  - { label: "Lien", name: link, widget: string }
+          - label: "Liens vers les accompagnements"
+            name: themes
+            widget: object
+            required: false
+            fields:
+              - { label: "Titre", name: title, widget: string }
+              - { label: "Zone et modalités", name: description, widget: text, required: false }
+              - label: "Cartes"
+                name: items
+                widget: list
+                summary: "{{fields.title}}"
+                fields:
+                  - { label: "Titre", name: title, widget: string }
+                  - { label: "Texte", name: text, widget: text }
                   - { label: "Lien", name: link, widget: string }
           - label: "Sections features"
             name: features

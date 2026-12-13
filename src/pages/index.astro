@@ -14,7 +14,7 @@ const homepage = await getListPage("homepage", "-index");
 const call_to_action = await getListPage("ctaSection", "call-to-action");
 const testimonial = await getListPage("testimonialSection", "testimonial");
 
-const { banner, features } = homepage.data;
+const { banner, themes, features } = homepage.data;
 
 // Le titre de la bannière se scinde sur le tiret cadratin : la partie gauche
 // occupe la première ligne, la droite la seconde, qui ne doit jamais se couper.
@@ -29,8 +29,8 @@ const paragraphes = (banner.description ?? "")
 ---
 
 <Base
-  meta_title="Orthopédagogue certifiée à Royat — Anne Jauze"
-  description="Orthopédagogue certifiée à Royat et en visio. Accompagnement des troubles dys, haut potentiel, difficultés d'apprentissage — enfants, adolescents, adultes."
+  meta_title="Orthopédagogue certifiée à Royat et Clermont-Ferrand"
+  description="Anne Jauze, orthopédagogue certifiée à Royat, près de Clermont-Ferrand. Troubles dys, TDAH, haut potentiel : enfants, adolescents, adultes. Domicile ou visio."
 >
   <!-- Banner -->
   <section class="section pt-14">
@@ -69,12 +69,18 @@ const paragraphes = (banner.description ?? "")
             fenêtre (4.6vw) plutôt qu'un palier fixe, bornée pour rester
             lisible sur petit écran et ne pas devenir démesurée sur grand.
           */}
-          <h1 class="mb-8 text-[clamp(1.1rem,4.6vw,3rem)] leading-tight">
+          <h1 class="mb-4 text-[clamp(1.1rem,4.6vw,3rem)] leading-tight">
             <span class="block">{titreHaut.trim()}</span>
             {titreBas && (
               <span class="block whitespace-nowrap">{titreBas}</span>
             )}
           </h1>
+
+          {banner.tagline && (
+            <p class="mb-8 text-lg font-medium text-text dark:text-darkmode-text md:text-2xl">
+              {banner.tagline}
+            </p>
+          )}
 
           <!-- Chips thématiques -->
           {/*
@@ -125,6 +131,40 @@ const paragraphes = (banner.description ?? "")
     </div>
   </section>
   <!-- /Banner -->
+
+  <!-- Liens vers les pages d'accompagnement -->
+  {
+    themes && themes.items.length > 0 && (
+      <section class="section-sm pt-0">
+        <div class="container">
+          <div class="row mb-10 justify-center">
+            <div class="text-center lg:col-8">
+              <h2 class="mb-3">{themes.title}</h2>
+              {themes.description && (
+                <p class="text-text-light dark:text-darkmode-text-light">
+                  {themes.description}
+                </p>
+              )}
+            </div>
+          </div>
+          <div class="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+            {themes.items.map((theme) => (
+              <a
+                href={theme.link}
+                class="flex flex-col gap-3 rounded-xl border border-border bg-body p-6 shadow-sm transition-colors hover:border-primary dark:border-darkmode-border dark:bg-darkmode-body"
+              >
+                {/* Espace insécable : le « ? » ne passe jamais seul à la ligne. */}
+                <h3 class="h5">{theme.title.replace(/ \?$/, "\u00a0?")}</h3>
+                <p class="text-sm text-text-light dark:text-darkmode-text-light">
+                  {theme.text}
+                </p>
+              </a>
+            ))}
+          </div>
+        </div>
+      </section>
+    )
+  }
 
   <!-- Features — split at index 2 to insert events section -->
   {
@@ -235,7 +275,7 @@ const paragraphes = (banner.description ?? "")
               égal à 50 % des sommes versées, dans la limite de 12&nbsp;000&nbsp;€ de dépenses par an.
             </p>
             <p class="mt-3 text-[0.75em] leading-relaxed text-text-light dark:text-darkmode-text-light">
-              Les séances au cabinet n'y ouvrent pas droit. Avantage soumis aux conditions
+              Les séances en tiers-lieu ou en visioconférence n'y ouvrent pas droit. Avantage soumis aux conditions
               d'éligibilité du dispositif «&nbsp;Services à la personne&nbsp;».
             </p>
             <p class="mt-2 text-[0.75em] leading-relaxed">

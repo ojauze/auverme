@@ -97,6 +97,6 @@ L'accompagnement porte alors sur l'organisation du travail, la mémorisation à 
 
 ## Où et comment
 
-Au cabinet à **Royat (63130)**, **à votre domicile** dans le Puy-de-Dôme, ou **en visioconférence** — un format qui fonctionne bien avec les adolescents et les adultes, et qui évite des trajets fatigants après une journée déjà longue.
+**À votre domicile** à Royat, Clermont-Ferrand et dans le Puy-de-Dôme, **dans un tiers-lieu** ou **en visioconférence** — un format qui fonctionne bien avec les adolescents et les adultes, et qui évite des trajets fatigants après une journée déjà longue.
 
 Le premier échange téléphonique est gratuit et sans engagement. Si la situation relève d'abord d'un bilan orthophonique, je vous le dirai.

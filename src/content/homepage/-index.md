@@ -1,6 +1,7 @@
 ---
 banner:
-  title: "Orthopédagogue certifiée — Comprendre, accompagner, progresser"
+  title: "Orthopédagogue certifiée — à Royat et Clermont-Ferrand"
+  tagline: "Comprendre, accompagner, progresser"
   description: |-
     Il n’existe pas une seule façon d’apprendre. Il existe la vôtre.
 
@@ -21,6 +22,22 @@ banner:
     enable: true
     label: Prendre rendez-vous
     link: /contact/
+themes:
+  title: "Comment puis-je vous aider ?"
+  description: "À domicile à Royat, Clermont-Ferrand et dans le Puy-de-Dôme, dans un tiers-lieu ou en visioconférence."
+  items:
+    - title: "Troubles dys"
+      text: "Dyslexie, dysorthographie, dyscalculie, dyspraxie : construire des stratégies pour apprendre avec moins d'effort."
+      link: /accompagnement/troubles-dys/
+    - title: "TDAH"
+      text: "Attention, organisation, impulsivité : travailler les fonctions exécutives, en complément du suivi médical."
+      link: /accompagnement/tdah/
+    - title: "Haut potentiel (HPI)"
+      text: "Ennui, décrochage, manque de méthode : apprendre à apprendre quand tout semblait facile."
+      link: /accompagnement/haut-potentiel/
+    - title: "Orthopédagogue ou orthophoniste ?"
+      text: "Qui fait quoi, qui pose le diagnostic et dans quel ordre consulter."
+      link: /orthopedagogue-ou-orthophoniste/
 features:
   - title: Une approche personnalisée pour tous les âges
     image: /images/anne-jauze.jpg
