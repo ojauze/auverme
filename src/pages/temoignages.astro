@@ -1,4 +1,5 @@
 ---
+import ImageMod from "@/components/ImageMod.astro";
 import Base from "@/layouts/Base.astro";
 import CallToAction from "@/partials/CallToAction.astro";
 import { getListPage } from "@/lib/contentParser.astro";
@@ -124,11 +125,14 @@ const highlightClass = (color: string) =>
             <!-- Photo + nom -->
             <div class="rounded-2xl border border-border dark:border-darkmode-border bg-body dark:bg-darkmode-body p-8 text-center shadow-sm w-full">
               <div class="mx-auto mb-5 w-44 h-44 rounded-full overflow-hidden border-4 border-primary/20">
-                <img
+                <ImageMod
                   src="/images/anne-jauze.jpg"
-                  alt="Anne Jauze"
+                  alt="Anne Jauze, orthopédagogue certifiée"
+                  width={352}
+                  height={352}
+                  fit="cover"
+                  format="webp"
                   class="w-full h-full object-cover"
-                  onerror="this.src='/images/image-placeholder.png'"
                 />
               </div>
               <p class="font-display text-2xl text-text dark:text-darkmode-text mb-1" style="font-style: italic;">Anne Jauze</p>

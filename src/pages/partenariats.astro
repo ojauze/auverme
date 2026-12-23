@@ -1,4 +1,5 @@
 ---
+import ImageMod from "@/components/ImageMod.astro";
 import Base from "@/layouts/Base.astro";
 import CallToAction from "@/partials/CallToAction.astro";
 import DynamicIcon from "@/helpers/DynamicIcon";
@@ -99,9 +100,13 @@ const pointColor: Record<string, string> = {
             <div class="lg:col-6 flex flex-col gap-6">
               {p.image && (
                 <div class="rounded-2xl overflow-hidden shadow-md aspect-[4/3]">
-                  <img
+                  <ImageMod
                     src={p.image}
                     alt={p.imageAlt ?? p.title}
+                    width={800}
+                    height={600}
+                    fit="cover"
+                    format="webp"
                     class="w-full h-full object-cover"
                   />
                 </div>
@@ -110,11 +115,11 @@ const pointColor: Record<string, string> = {
               {p.logos.length > 0 && (
                 <div class="flex flex-wrap items-center justify-center gap-6">
                   <div class="rounded-xl bg-body dark:bg-darkmode-body border border-border dark:border-darkmode-border px-5 py-3 flex items-center justify-center">
-                    <img src="/images/logo.png" alt="Auver'me Orthopédagogie" class="h-20 w-auto" />
+                    <ImageMod src="/images/logo.png" alt="Auver'me Orthopédagogie" height={160} format="webp" class="h-20 w-auto" />
                   </div>
                   {p.logos.map((logo) => (
                     <div class="rounded-xl bg-body dark:bg-darkmode-body border border-border dark:border-darkmode-border px-5 py-3 flex items-center justify-center min-w-[100px] min-h-[56px]">
-                      <img src={logo.src} alt={logo.alt} class="h-20 w-auto" />
+                      <ImageMod src={logo.src} alt={logo.alt} height={160} format="webp" class="h-20 w-auto" />
                     </div>
                   ))}
                 </div>

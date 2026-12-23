@@ -43,6 +43,28 @@ En revanche, les séances réalisées **à votre domicile** relèvent du soutien
 
 Certaines mutuelles remboursent également tout ou partie des séances — renseignez-vous auprès de votre organisme complémentaire.
 
+## Puis-je bénéficier de l'Avance immédiate du crédit d'impôt ?
+
+Oui, pour les séances à domicile. **L'Avance immédiate, un service proposé par l'Urssaf**, déduit votre crédit d'impôt de 50 % dès le paiement : vous ne réglez que votre reste à charge, sans attendre l'année suivante. Concrètement, pour une séance à 50 €, vous ne payez que 25 €.
+
+Ce service est mis en place par **l'Urssaf et la Direction générale des Finances publiques**. Il est **facultatif et gratuit**.
+
+**Conditions d'accès :**
+
+- posséder une adresse sur le territoire français ;
+- être membre d'un foyer fiscal ayant déjà effectué une déclaration de revenus ;
+- être à jour de ses obligations de déclaration et de paiement au titre de l'impôt sur le revenu ;
+- ne pas bénéficier d'une prise en charge financière par un tiers (bénéficiaire de l'Allocation personnalisée d'autonomie (APA) ou de la Prestation de compensation du handicap (PCH), de titres spéciaux de paiement…).
+
+**Comment ça marche ?**
+
+1. Avec votre autorisation, je crée votre compte. Vous recevez un e-mail de l'Urssaf pour l'activer sur le site dédié, [www.particulier.urssaf.fr](https://www.particulier.urssaf.fr).
+2. Chaque mois, j'émets une demande de paiement pour les séances réalisées. L'Urssaf vous prévient par e-mail ou SMS qu'elle est disponible sur votre compte.
+3. Vous avez 48 h pour la valider ou la contester. Passé ce délai, la demande de paiement se valide automatiquement.
+4. Deux jours après validation, l'Urssaf prélève votre reste à charge sur votre compte bancaire.
+
+En cas de question, votre interlocutrice reste votre organisme de services à la personne : c'est à moi qu'il faut vous adresser.
+
 ## Où se déroulent les séances ?
 
 Les séances peuvent se tenir :
